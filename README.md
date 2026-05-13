@@ -1,8 +1,7 @@
-# BSV AI Fellows: BAML Reliability Diligence Mini-Project
+Tested BAML as a developer tool for making LLM outputs more reliable.
 
-This is a small hands-on Track 1 project: compare a BAML structured extractor against a prompt-only raw OpenAI JSON baseline on messy synthetic healthcare billing / insurance emails.
-
-The goal is evidence of process, not a polished company summary. The useful artifacts are the schema, messy cases, failure modes, result table, and notes.
+I built a small extraction workflow around messy healthcare billing and insurance emails. The task was simple on purpose: take an unstructured email and turn it into a structured intake object with fields like payer, denial reason, urgency, missing documents, recommended next step, confidence, and whether a human should review it. 
+I compared two approaches. The first was a normal prompt-only OpenAI baseline that asked the model to return JSON. The second used BAML to define a typed schema and structured extraction function. I then ran both against synthetic test emails designed to break the system: vague messages, angry messages, missing information, conflicting details, multiple billing issues, and urgent collections cases.
 
 ## Files
 
