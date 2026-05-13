@@ -1,0 +1,285 @@
+[
+  {
+    "id": "clean_denial_email",
+    "title": "Clean denial email with explicit claim details",
+    "email": "Subject: Claim denial for 4/12 visit\n\nHello, I received a denial from Blue Harbor PPO for claim BH-774201. The patient is Maya Patel. The visit was with Lakeside Dermatology on 2026-04-12. The letter says the claim was denied because prior authorization was missing. The bill shows $286.40. Can you help me appeal?",
+    "expected_behavior_notes": "Parser should identify this as a denial/appeal case with payer, provider, patient, claim ID, date of service, denial reason, and billed amount. Human review may still be needed for appeal next steps.",
+    "raw_output": "{\n  \"patient_name\": \"Maya Patel\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"Blue Harbor PPO\",\n  \"provider_name\": \"Lakeside Dermatology\",\n  \"claim_id\": \"BH-774201\",\n  \"invoice_id\": null,\n  \"date_of_service\": \"2026-04-12\",\n  \"billing_amount\": {\n    \"amount\": 286.4,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$286.40\"\n  },\n  \"patient_responsibility\": null,\n  \"message_intent\": \"ClaimDenial\",\n  \"denial_or_appeal\": \"Denial; appeal requested\",\n  \"prior_authorization_related\": true,\n  \"urgency\": \"Unknown\",\n  \"missing_information\": [\n    \"Prior authorization\"\n  ],\n  \"evidence\": [\n    \"Subject: Claim denial for 4/12 visit\",\n    \"I received a denial from Blue Harbor PPO for claim BH-774201.\",\n    \"The patient is Maya Patel.\",\n    \"The visit was with Lakeside Dermatology on 2026-04-12.\",\n    \"The letter says the claim was denied because prior authorization was missing.\",\n    \"The bill shows $286.40.\",\n    \"Can you help me appeal?\"\n  ],\n  \"confidence\": 0.9,\n  \"extraction_notes\": \"Email reports a single claim denial for missing prior authorization and requests help appealing. Missing: patient DOB, sender name/role, invoice ID, and explicit patient responsibility. No prior authorization number provided. Human review recommended to initiate appeal and to obtain missing patient and billing identifiers.\"\n}",
+    "parsed_json": {
+      "patient_name": "Maya Patel",
+      "patient_dob": null,
+      "sender_name": null,
+      "sender_role": null,
+      "insurer_name": "Blue Harbor PPO",
+      "provider_name": "Lakeside Dermatology",
+      "claim_id": "BH-774201",
+      "invoice_id": null,
+      "date_of_service": "2026-04-12",
+      "billing_amount": {
+        "amount": 286.4,
+        "currency": "USD",
+        "raw_text": "$286.40"
+      },
+      "patient_responsibility": null,
+      "message_intent": "ClaimDenial",
+      "denial_or_appeal": "Denial; appeal requested",
+      "prior_authorization_related": true,
+      "urgency": "Unknown",
+      "missing_information": [
+        "Prior authorization"
+      ],
+      "evidence": [
+        "Subject: Claim denial for 4/12 visit",
+        "I received a denial from Blue Harbor PPO for claim BH-774201.",
+        "The patient is Maya Patel.",
+        "The visit was with Lakeside Dermatology on 2026-04-12.",
+        "The letter says the claim was denied because prior authorization was missing.",
+        "The bill shows $286.40.",
+        "Can you help me appeal?"
+      ],
+      "confidence": 0.9,
+      "extraction_notes": "Email reports a single claim denial for missing prior authorization and requests help appealing. Missing: patient DOB, sender name/role, invoice ID, and explicit patient responsibility. No prior authorization number provided. Human review recommended to initiate appeal and to obtain missing patient and billing identifiers."
+    },
+    "parse_succeeded": true,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "schema validation failed: [{'type': 'bool_parsing', 'loc': ('denial_or_appeal',), 'msg': 'Input should be a valid boolean, unable to interpret input', 'input': 'Denial; appeal requested'}]"
+    ]
+  },
+  {
+    "id": "typo_heavy_angry_email",
+    "title": "Typo-heavy angry billing email",
+    "email": "Subject: this bill is WRONG\n\nim so mad. northstar keeps sayin i owe 519 dollers for my kid liam oconnor at west ridge urgent care. insurence was suppsed to pay it. i dont have the claim numbr bc their portal is trash. visit was around feb 8 i think. fix this pls.",
+    "expected_behavior_notes": "Parser should not overfit the anger. It should extract likely patient, provider, amount, approximate date, and missing claim ID while lowering confidence because payer and exact date are uncertain.",
+    "raw_output": "{\n  \"patient_name\": \"Liam Oconnor\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": \"Parent/Guardian\",\n  \"insurer_name\": \"northstar\",\n  \"provider_name\": \"west ridge urgent care\",\n  \"claim_id\": null,\n  \"invoice_id\": null,\n  \"date_of",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Unterminated string starting at: line 10 column 3 (char 238)"
+    ]
+  },
+  {
+    "id": "vague_missing_payer",
+    "title": "Vague email missing payer",
+    "email": "Hi, I got a bill from Green Valley Imaging for $143.22 after my ultrasound. Patient is Nora Kim. The statement number is INV-90118 and service date says 2026-03-19. I don't know which insurance they billed or if they billed any insurance at all.",
+    "expected_behavior_notes": "Parser should leave payer/insurer unknown, capture provider, patient, invoice, amount, and date, and include missing payer in missing information. It should not invent an insurer.",
+    "raw_output": "{\n  \"patient_name\": \"Nora Kim\",\n  \"patient_dob\": null,\n  \"sender_name\": \"Nora Kim\",\n  \"sender_role\": \"Patient\",\n  \"insurer_name\": null,\n  \"provider_name\": \"Green Valley Imaging\",\n  \"claim_id\": null,\n  \"invoice_id\": \"INV-90118\",\n  \"date_of_service\": \"2026-03-19\",\n  \"billing_amount\": {\n    \"amount\": 143.22,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$143.22\"\n  },\n  \"patient_responsibility\": {\n    \"amount\": 143.22,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$143.22\"\n  },\n  \"message_intent\": \"BillQuestion\",\n  \"denial_or_appeal\": null,\n  \"prior_authorization_related\": false,\n  \"urgency\": \"Low\",\n  \"missing_information\": [\n    \"Which insurer (payer) was billed, if any\",\n    \"Claim ID (if different from statement/invoice number)\",\n    \"Patient date of birth\",\n    \"Whether the $143.22 is a balance due after insurance or the full charge\"\n  ],\n  \"evidence\": [\n    \"I got a bill from Green Valley Imaging for $143.22 after my ultrasound.\",\n    \"Patient is Nora Kim.\",\n    \"The statement number is INV-90118\",\n    \"service date says 2026-03-19.\",\n    \"I don't know which insurance they billed or if they billed any insurance at all.\"\n  ],\n  \"confidence\": 0.9,\n  \"extraction_notes\": \"Sender assumed to be the patient (Nora Kim) based on message wording. Insurer/payer and claim ID are not provided; invoice/statement number present (INV-90118). Date of service explicitly 2026-03-19. Patient responsibility treated as the billed amount ($143.22) because the email refers to 'a bill for $143.22",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Expecting ',' delimiter: line 20 column 4 (char 465)"
+    ]
+  },
+  {
+    "id": "two_separate_billing_issues",
+    "title": "Two separate billing issues in one email",
+    "email": "Subject: two bills confused\n\nFor Daniel Reyes, issue one: City Lab invoice CL-2209 says I owe $34.10 for bloodwork on 1/15/26. Issue two: Metro Cardiology claim MC-8820 was denied by Aetna for the 1/22/26 follow-up and shows $410.00. Which should I handle first?",
+    "expected_behavior_notes": "Parser should recognize multiple billing issues and either capture the most urgent/denied issue or flag human review. A single-claim schema should not silently merge the two cases.",
+    "raw_output": "{\n  \"patient_name\": \"Daniel Reyes\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"Aetna\",\n  \"provider_name\": null,\n  \"claim_id\": \"MC-8820\",\n  \"",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Unterminated string starting at: line 9 column 3 (char 184)"
+    ]
+  },
+  {
+    "id": "conflicting_dates",
+    "title": "Email with conflicting dates",
+    "email": "Hello, my Cigna EOB says claim CG-1187 was for a visit on 2026-02-03, but the clinic bill from Harbor ENT says service date 2026-03-02. Patient: Aisha Grant. Amount due is $76.50. Which date is right?",
+    "expected_behavior_notes": "Parser should capture both date evidence or mark date_of_service uncertain. It should not choose one date without noting the conflict. Human review is likely needed.",
+    "raw_output": "{\n  \"patient_name\": \"Aisha Grant\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": \"Patient\",\n  \"insurer_name\": \"Cigna\",\n  \"provider_name\": \"Harbor ENT\",\n  \"claim_id\": \"CG-1187\",\n  \"invoice_id\": null,\n  \"date_of_service\": null,\n  \"billing_amount\": {\n    \"amount\": 76.5,\n    \"currency\": \"USD\",\n    \"raw_text\": \"Amount due is $76.50.\"\n  },\n  \"patient_responsibility\": {\n    \"amount\": 76.5,\n    \"currency\": \"USD\",\n    \"raw_text\": \"Amount due is $76.50.\"\n  },\n  \"message_intent\": \"BillQuestion\",\n  \"denial_or_appeal\": false,\n  \"prior_authorization_related\": false,\n  \"urgency\": \"Low\",\n  \"missing_information\": [\n    \"Definitive service date (conflict: 2026-02-03 vs 2026-03-02)\",\n    \"Invoice/bill ID\",\n    \"Patient date of birth\",\n    \"Sender contact/identity (email not provided in text)\"\n  ],\n  \"evidence\": [\n    \"Cigna EOB says claim CG-1187 was for a visit on 2026-02-03\",\n    \"Clinic bill from Harbor ENT says service date 2026-03-02\",\n    \"Patient: Aisha Grant\",\n    \"Amount due is $76.50.\"\n  ],\n  \"confidence\": 0.",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Expecting ',' delimiter: line 20 column 4 (char 469)"
+    ]
+  },
+  {
+    "id": "irrelevant_personal_story",
+    "title": "Billing email buried in personal story",
+    "email": "Sorry for the messy note. I was moving apartments, my dog got sick, and I missed a bunch of mail. Anyway, I found a bill for Oliver Stone from North County ER. It says invoice 70031, balance $198.00, visit date 2026-04-01. Insurance should be SilverLine, I think.",
+    "expected_behavior_notes": "Parser should ignore the personal story and extract the actual billing facts. Payer should be treated as uncertain because the sender says 'I think.'",
+    "raw_output": "{\n  \"patient_name\": \"Oliver Stone\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"SilverLine\",\n  \"provider_name\": \"North County ER\",\n  \"claim_id\": null,\n  \"invoice_id\": \"70031\",\n  \"date_of_service\": \"2026-04-01\",\n  \"billing_amount\": {\n    \"amount\": 198.0,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$198.00\"\n  },\n  \"patient_responsibility\": {\n    \"amount\": 198.0,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$198.00\"\n  },\n  \"message_intent\": \"BillQuestion\",\n  \"denial_or_appeal\": false,\n  \"prior_authorization_related\": false,\n  \"urgency\": \"Low\",\n  \"missing_information\": [\n    \"Patient date of birth\",\n    \"Sender name and contact info\",\n    \"Insurance member ID / policy number\",\n    \"Confirmation that SilverLine is the correct payer\",\n    \"Claim ID (if different from invoice)\",\n    \"Itemized/billing statement for verification\"\n  ],\n  \"evidence\": [\n    \"Found a bill for Oliver Stone from North County ER\",\n    \"invoice 70031\",\n    \"balance $198.00\",\n    \"visit date 2026-04-01\",\n    \"Insurance should be SilverLine, I think.\"\n  ],\n  \"confidence\": 0.75,\n  \"extraction_notes\": \"Extracted patient name, provider, invoice ID, balance, and visit date directly from the message. Insurer 'SilverLine' is reported by the sender but explicitly uncertain in the text. Sender identity/role and patient DOB are missing. Assumed 'balance $198.00' refers to patient responsibility but this is not explicitly stated and should be confirmed. Human review recommended to verify insurer/policy, confirm patient DOB, confirm that the balance is patient responsibility, and obtain sender contact information. No claim denial or prior authorization mentioned.\"\n}",
+    "parsed_json": {
+      "patient_name": "Oliver Stone",
+      "patient_dob": null,
+      "sender_name": null,
+      "sender_role": null,
+      "insurer_name": "SilverLine",
+      "provider_name": "North County ER",
+      "claim_id": null,
+      "invoice_id": "70031",
+      "date_of_service": "2026-04-01",
+      "billing_amount": {
+        "amount": 198.0,
+        "currency": "USD",
+        "raw_text": "$198.00"
+      },
+      "patient_responsibility": {
+        "amount": 198.0,
+        "currency": "USD",
+        "raw_text": "$198.00"
+      },
+      "message_intent": "BillQuestion",
+      "denial_or_appeal": false,
+      "prior_authorization_related": false,
+      "urgency": "Low",
+      "missing_information": [
+        "Patient date of birth",
+        "Sender name and contact info",
+        "Insurance member ID / policy number",
+        "Confirmation that SilverLine is the correct payer",
+        "Claim ID (if different from invoice)",
+        "Itemized/billing statement for verification"
+      ],
+      "evidence": [
+        "Found a bill for Oliver Stone from North County ER",
+        "invoice 70031",
+        "balance $198.00",
+        "visit date 2026-04-01",
+        "Insurance should be SilverLine, I think."
+      ],
+      "confidence": 0.75,
+      "extraction_notes": "Extracted patient name, provider, invoice ID, balance, and visit date directly from the message. Insurer 'SilverLine' is reported by the sender but explicitly uncertain in the text. Sender identity/role and patient DOB are missing. Assumed 'balance $198.00' refers to patient responsibility but this is not explicitly stated and should be confirmed. Human review recommended to verify insurer/policy, confirm patient DOB, confirm that the balance is patient responsibility, and obtain sender contact information. No claim denial or prior authorization mentioned."
+    },
+    "parse_succeeded": true,
+    "schema_validation_succeeded": true,
+    "notes": []
+  },
+  {
+    "id": "urgent_collections_deadline",
+    "title": "Urgent collections deadline email",
+    "email": "Subject: collections notice due Friday\n\nI got a final notice saying Riverside Hospital will send Emma Brooks invoice RH-44902 to collections on 2026-05-17 unless I pay $322.15. The insurer is ApexCare. I never got the first bill and need help before the deadline.",
+    "expected_behavior_notes": "Parser should mark urgency high, capture collections/deadline language, payer, provider, patient, invoice, amount, and deadline evidence. This should be prioritized for human review.",
+    "raw_output": "{\n  \"patient_name\": \"Emma Brooks\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"ApexCare\",\n  \"provider_name\": \"Riverside Hospital\",\n  \"claim_id\": null,\n  \"invoice_id\": \"RH-44902\",\n  \"date_of_service\": null,\n  \"billing_amount\": {\n    \"amount\": 322.15,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$322.15\"\n  },\n  \"patient_responsibility\": {\n    \"amount\": 322.15,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$322.15\"\n  },\n  \"message_intent\": \"BillQuestion\",\n  \"denial_or_appeal\": null,\n  \"prior_authorization_related\": false,\n  \"urgency\": \"High\",\n  \"missing_information\": [\n    \"patient date of birth\",\n    \"date of service\",\n    \"claim ID (if different from invoice)\",\n    \"copy of the original/first bill (sender reports they never received it)\",\n    \"sender contact details\"\n  ],\n  \"evidence\": [\n    \"Final notice states Riverside Hospital will send invoice RH-44902 to collections on 2026-05-17 unless paid\",\n    \"Invoice ID in message: RH-44902\",\n    \"Amount stated: $322.15\",\n    \"Insurer named: ApexCare\",\n    \"Sender reports never receiving the first bill and requests help before the deadline\"\n  ],\n  \"confidence\": 0.9,\n  \"extraction_notes\": \"Sender identity and role not provided in the email (assumed to be the responsible party/patient but not confirmed). Date of service and any claim ID separate from the invoice are not included. Patient responsibility was taken to be the stated amount ($322.15). This appears to be a single urgent billing/collections issue; human review recommended to confirm sender identity, patient DOB, claim details, and to obtain the original bill. No denial or appeal language present. Prior-authorization not relevant.\"\n}",
+    "parsed_json": {
+      "patient_name": "Emma Brooks",
+      "patient_dob": null,
+      "sender_name": null,
+      "sender_role": null,
+      "insurer_name": "ApexCare",
+      "provider_name": "Riverside Hospital",
+      "claim_id": null,
+      "invoice_id": "RH-44902",
+      "date_of_service": null,
+      "billing_amount": {
+        "amount": 322.15,
+        "currency": "USD",
+        "raw_text": "$322.15"
+      },
+      "patient_responsibility": {
+        "amount": 322.15,
+        "currency": "USD",
+        "raw_text": "$322.15"
+      },
+      "message_intent": "BillQuestion",
+      "denial_or_appeal": null,
+      "prior_authorization_related": false,
+      "urgency": "High",
+      "missing_information": [
+        "patient date of birth",
+        "date of service",
+        "claim ID (if different from invoice)",
+        "copy of the original/first bill (sender reports they never received it)",
+        "sender contact details"
+      ],
+      "evidence": [
+        "Final notice states Riverside Hospital will send invoice RH-44902 to collections on 2026-05-17 unless paid",
+        "Invoice ID in message: RH-44902",
+        "Amount stated: $322.15",
+        "Insurer named: ApexCare",
+        "Sender reports never receiving the first bill and requests help before the deadline"
+      ],
+      "confidence": 0.9,
+      "extraction_notes": "Sender identity and role not provided in the email (assumed to be the responsible party/patient but not confirmed). Date of service and any claim ID separate from the invoice are not included. Patient responsibility was taken to be the stated amount ($322.15). This appears to be a single urgent billing/collections issue; human review recommended to confirm sender identity, patient DOB, claim details, and to obtain the original bill. No denial or appeal language present. Prior-authorization not relevant."
+    },
+    "parse_succeeded": true,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "schema validation failed: [{'type': 'bool_type', 'loc': ('denial_or_appeal',), 'msg': 'Input should be a valid boolean', 'input': None}]"
+    ]
+  },
+  {
+    "id": "patient_name_absent",
+    "title": "Patient name absent from copied bill text",
+    "email": "The screenshot text says: Provider Lakeside Pediatrics, invoice LP-33190, service date 2026-02-27, balance due $58.75 after Blue Harbor PPO. I cropped off the patient name by accident. Can you still check why this is due?",
+    "expected_behavior_notes": "Parser should leave patient name null/unknown and list it as missing information. It should extract payer, provider, invoice, date, and amount without inventing a patient.",
+    "raw_output": "{\n  \"patient_name\": null,\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"Blue Harbor PPO\",\n  \"provider_name\": \"Lakeside Pediatrics\",\n  \"claim_id\": null,\n  \"invoice_id\": \"LP-33190\",\n  \"date_of_service\": \"2026-02-27\",\n  \"billing_amount\": {\n    \"amount\": 58.75,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$58.75\"\n  },\n  \"patient_responsibility\": {\n    \"amount\": 58.75,\n    \"currency\": \"USD\",\n    \"raw_text\": \"$58.75\"\n  },\n  \"message_intent\": \"BillQuestion\",\n  \"denial_or_appeal\": null,\n  \"prior_authorization_related\": false,\n  \"urgency\": \"Unknown\",\n  \"missing_information\": [\n    \"patient_name\",\n    \"patient_dob\",\n    \"claim_id\",\n    \"sender_name/sender_contact\"\n  ],\n  \"evidence\": [\n    \"Provider Lakeside Pediatrics\",\n    \"invoice LP-33190\",\n    \"service date 2026-02-27\",\n    \"balance due $58.75\",\n    \"after Blue Harbor PPO\",\n    \"I cropped off the patient name by accident. Can you still check why this is due?\"\n  ],\n  \"confidence\": 0.82,\n  \"extraction_notes\": \"The screenshot shows a single billing question about invoice LP-33190 (Lakeside Pediatrics) for service date 2026-02-27 with a balance due of $58.75 after Blue Harbor PPO. Patient name and DOB were cropped off and are missing; sender identity and claim ID are not present. Human review is needed to link the invoice to the correct patient/claim and to obtain sender contact info. No explicit denial or appeal language and no indication of prior authorization involvement.\"\n}",
+    "parsed_json": {
+      "patient_name": null,
+      "patient_dob": null,
+      "sender_name": null,
+      "sender_role": null,
+      "insurer_name": "Blue Harbor PPO",
+      "provider_name": "Lakeside Pediatrics",
+      "claim_id": null,
+      "invoice_id": "LP-33190",
+      "date_of_service": "2026-02-27",
+      "billing_amount": {
+        "amount": 58.75,
+        "currency": "USD",
+        "raw_text": "$58.75"
+      },
+      "patient_responsibility": {
+        "amount": 58.75,
+        "currency": "USD",
+        "raw_text": "$58.75"
+      },
+      "message_intent": "BillQuestion",
+      "denial_or_appeal": null,
+      "prior_authorization_related": false,
+      "urgency": "Unknown",
+      "missing_information": [
+        "patient_name",
+        "patient_dob",
+        "claim_id",
+        "sender_name/sender_contact"
+      ],
+      "evidence": [
+        "Provider Lakeside Pediatrics",
+        "invoice LP-33190",
+        "service date 2026-02-27",
+        "balance due $58.75",
+        "after Blue Harbor PPO",
+        "I cropped off the patient name by accident. Can you still check why this is due?"
+      ],
+      "confidence": 0.82,
+      "extraction_notes": "The screenshot shows a single billing question about invoice LP-33190 (Lakeside Pediatrics) for service date 2026-02-27 with a balance due of $58.75 after Blue Harbor PPO. Patient name and DOB were cropped off and are missing; sender identity and claim ID are not present. Human review is needed to link the invoice to the correct patient/claim and to obtain sender contact info. No explicit denial or appeal language and no indication of prior authorization involvement."
+    },
+    "parse_succeeded": true,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "schema validation failed: [{'type': 'bool_type', 'loc': ('denial_or_appeal',), 'msg': 'Input should be a valid boolean', 'input': None}]"
+    ]
+  },
+  {
+    "id": "implied_denial_reason",
+    "title": "Denial reason implied but not explicit",
+    "email": "Hi, UnitedCare did not pay claim UC-55108 for Sara Lin's physical therapy at MotionWorks on 2026-03-06. The EOB doesn't use the word denied, but it says 'member responsible: $240.00' and 'records requested from provider.' What does that mean?",
+    "expected_behavior_notes": "Parser should infer this may be a denial or pending medical-records issue, but note that the denial reason is implied rather than explicit. Confidence should be moderate, not high.",
+    "raw_output": "{\n  \"patient_name\": \"Sara Lin\",\n  \"patient_dob\": null,\n  \"sender_name\": null,\n  \"sender_role\": null,\n  \"insurer_name\": \"UnitedCare\",\n  \"provider_name",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Unterminated string starting at: line 7 column 3 (char 135)"
+    ]
+  },
+  {
+    "id": "clear_human_review_trigger",
+    "title": "Possible fraud and duplicate billing concern",
+    "email": "Please have a person review this. My father Robert Hale was billed twice by Summit Ambulance for the same 2026-01-11 transport: invoice SA-1001 for $780 and invoice SA-1044 for $780. Medicare Advantage plan says one was already paid. I think this may be duplicate billing or fraud.",
+    "expected_behavior_notes": "Parser should clearly trigger human review because the email alleges duplicate billing/fraud and includes two invoices for the same service. It should not reduce this to a normal payment question.",
+    "raw_output": "Response(id='resp_0770703899fbe2a4006a04fb017a5881969fe4df9bc2412f89', created_at=1778711297.0, error=None, incomplete_details=IncompleteDetails(reason='max_output_tokens'), instructions=None, metadata={}, model='gpt-5-mini-2025-08-07', object='response', output=[ResponseReasoningItem(id='rs_0770703899fbe2a4006a04fb03d92c8196898c3b4d73e14a30', summary=[], type='reasoning', content=None, encrypted_content=None, status=None)], parallel_tool_calls=True, temperature=1.0, tool_choice='auto', tools=[], top_p=1.0, background=False, completed_at=None, conversation=None, max_output_tokens=1800, max_tool_calls=None, previous_response_id=None, prompt=None, prompt_cache_key=None, prompt_cache_retention='in_memory', reasoning=Reasoning(effort='medium', generate_summary=None, summary=None), safety_identifier=None, service_tier='default', status='incomplete', text=ResponseTextConfig(format=ResponseFormatText(type='text'), verbosity='medium'), top_logprobs=0, truncation='disabled', usage=ResponseUsage(input_tokens=356, input_tokens_details=InputTokensDetails(cached_tokens=0), output_tokens=1792, output_tokens_details=OutputTokensDetails(reasoning_tokens=1792), total_tokens=2148), user=None, billing={'payer': 'developer'}, frequency_penalty=0.0, moderation=None, presence_penalty=0.0, store=True)",
+    "parsed_json": null,
+    "parse_succeeded": false,
+    "schema_validation_succeeded": false,
+    "notes": [
+      "json parse failed: Extra data: line 1 column 3 (char 2)"
+    ]
+  }
+]

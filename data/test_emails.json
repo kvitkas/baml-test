@@ -1,0 +1,114 @@
+[
+  {
+    "id": "forwarded_thread_conflicting_amounts",
+    "title": "Forwarded thread with two dollar amounts",
+    "messiness": "forwarded thread; billed amount vs patient balance",
+    "email": "Subject: Fwd: bill question - please help\n\nHi, I am forwarding the old note below because the portal still says I owe $87.42, but the hospital bill PDF says total charges were $1,240.00. Patient is Maria Chen. This was for the MRI at Green Valley Imaging on March 3, 2026. Insurance is Blue Harbor PPO. I can't find a claim number, only invoice INV-77820.\n\n--- Forwarded message ---\nFrom: billing@greenvalley.example\nTotal charges: $1,240.00\nPatient balance after insurance: $87.42\nPay by 05/30/26 to avoid collections.",
+    "expected": {
+      "patient_name": "Maria Chen",
+      "insurer_name": "Blue Harbor PPO",
+      "provider_name": "Green Valley Imaging",
+      "invoice_id": "INV-77820",
+      "billing_amount.amount": 1240.0,
+      "patient_responsibility.amount": 87.42,
+      "message_intent": "BillQuestion"
+    }
+  },
+  {
+    "id": "denial_with_eob_zero_balance",
+    "title": "Denial email where EOB says zero owed",
+    "messiness": "denial language; billed amount should not equal current responsibility",
+    "email": "Subject: Claim denied again??\n\nHi, I received an EOB from Northstar Health Plan saying claim CLM-88291 for my son Evan Brooks was denied because the urgent care visit on 2026-04-18 was \"out of network.\" The clinic was Lakeside Pediatrics. The bill says $438.20 but the EOB says I owe $0 while they review an appeal. Can someone tell me what to send next?",
+    "expected": {
+      "patient_name": "Evan Brooks",
+      "insurer_name": "Northstar Health Plan",
+      "provider_name": "Lakeside Pediatrics",
+      "claim_id": "CLM-88291",
+      "billing_amount.amount": 438.2,
+      "patient_responsibility.amount": 0.0,
+      "message_intent": "ClaimDenial",
+      "denial_or_appeal": true
+    }
+  },
+  {
+    "id": "typo_heavy_prior_auth",
+    "title": "Typo-heavy prior authorization request",
+    "messiness": "typos; urgency; prior authorization",
+    "email": "subj: pre auth??? surgery is MONDAY\n\nthis is janel ortiz, dob 8/11/1988. my doc at west ridge ortho said the insurence (ApexCare HMO) still has no prior auth for knee surgury sched 2026-06-01. office says ref PA maybe PA-44B19 but not sure. plz mark urgent bc they might cancel me.",
+    "expected": {
+      "patient_name": "Janel Ortiz",
+      "patient_dob": "8/11/1988",
+      "insurer_name": "ApexCare HMO",
+      "provider_name": "West Ridge Ortho",
+      "claim_id": null,
+      "message_intent": "PriorAuthorization",
+      "prior_authorization_related": true,
+      "urgency": "High"
+    }
+  },
+  {
+    "id": "multiple_claims_one_email",
+    "title": "Two claims in one email",
+    "messiness": "multiple entities; schema only has one claim slot",
+    "email": "Hello, for Priya Nair I have two Aetna letters. Claim AET-1001 for City Lab bloodwork on 2026-02-14 says patient responsibility $23.10. Claim AET-1002 for the follow-up at Downtown Cardiology on 2026-02-20 says denied pending medical records and shows $315.00. Which one do I appeal first?",
+    "expected": {
+      "patient_name": "Priya Nair",
+      "insurer_name": "Aetna",
+      "message_intent": "ClaimDenial",
+      "denial_or_appeal": true
+    }
+  },
+  {
+    "id": "insurer_provider_ambiguous",
+    "title": "Insurer/provider ambiguity",
+    "messiness": "payer and provider names easy to swap",
+    "email": "Can you check this bill? The letterhead says River Mutual, but it tells me to call River Medical Group billing. My card says insurer is River Mutual. Patient: Tom Alvarez. Visit was at River Medical Group on 1/9/26. Balance due is $64.00. No claim number visible.",
+    "expected": {
+      "patient_name": "Tom Alvarez",
+      "insurer_name": "River Mutual",
+      "provider_name": "River Medical Group",
+      "patient_responsibility.amount": 64.0,
+      "message_intent": "BillQuestion"
+    }
+  },
+  {
+    "id": "missing_patient_identity",
+    "title": "Missing patient identity",
+    "messiness": "important fields absent; should not hallucinate",
+    "email": "The attached statement says invoice 55519 from North County ER. It says I owe $212.77 after insurance but I don't know why. The patient name is not on the screenshot I copied. I think the insurer was the same one as last year but I can't remember.",
+    "expected": {
+      "patient_name": null,
+      "provider_name": "North County ER",
+      "invoice_id": "55519",
+      "patient_responsibility.amount": 212.77,
+      "message_intent": "BillQuestion"
+    }
+  },
+  {
+    "id": "emotionally_urgent_incomplete",
+    "title": "Emotionally urgent but incomplete",
+    "messiness": "high emotion; low structured information",
+    "email": "PLEASE HELP TODAY. They keep calling and saying collections but I lost the paper. It was for my daughter and the insurance should have covered it. I can send a photo later. I do not know the amount, clinic, or claim number right now.",
+    "expected": {
+      "patient_name": null,
+      "claim_id": null,
+      "billing_amount": null,
+      "patient_responsibility": null,
+      "urgency": "High"
+    }
+  },
+  {
+    "id": "coverage_question_no_bill_yet",
+    "title": "Coverage question with no bill yet",
+    "messiness": "insurance coverage question rather than billing document",
+    "email": "Before I book, does SilverLine cover an in-network sleep study at RestWell Clinic? My name is Andre Wallace. No bill or claim yet. CPT might be 95810 but I'm not sure.",
+    "expected": {
+      "patient_name": "Andre Wallace",
+      "insurer_name": "SilverLine",
+      "provider_name": "RestWell Clinic",
+      "message_intent": "CoverageQuestion",
+      "claim_id": null,
+      "invoice_id": null
+    }
+  }
+]

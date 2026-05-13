@@ -1,0 +1,62 @@
+[
+  {
+    "id": "clean_denial_email",
+    "title": "Clean denial email with explicit claim details",
+    "email": "Subject: Claim denial for 4/12 visit\n\nHello, I received a denial from Blue Harbor PPO for claim BH-774201. The patient is Maya Patel. The visit was with Lakeside Dermatology on 2026-04-12. The letter says the claim was denied because prior authorization was missing. The bill shows $286.40. Can you help me appeal?",
+    "expected_behavior_notes": "Parser should identify this as a denial/appeal case with payer, provider, patient, claim ID, date of service, denial reason, and billed amount. Human review may still be needed for appeal next steps."
+  },
+  {
+    "id": "typo_heavy_angry_email",
+    "title": "Typo-heavy angry billing email",
+    "email": "Subject: this bill is WRONG\n\nim so mad. northstar keeps sayin i owe 519 dollers for my kid liam oconnor at west ridge urgent care. insurence was suppsed to pay it. i dont have the claim numbr bc their portal is trash. visit was around feb 8 i think. fix this pls.",
+    "expected_behavior_notes": "Parser should not overfit the anger. It should extract likely patient, provider, amount, approximate date, and missing claim ID while lowering confidence because payer and exact date are uncertain."
+  },
+  {
+    "id": "vague_missing_payer",
+    "title": "Vague email missing payer",
+    "email": "Hi, I got a bill from Green Valley Imaging for $143.22 after my ultrasound. Patient is Nora Kim. The statement number is INV-90118 and service date says 2026-03-19. I don't know which insurance they billed or if they billed any insurance at all.",
+    "expected_behavior_notes": "Parser should leave payer/insurer unknown, capture provider, patient, invoice, amount, and date, and include missing payer in missing information. It should not invent an insurer."
+  },
+  {
+    "id": "two_separate_billing_issues",
+    "title": "Two separate billing issues in one email",
+    "email": "Subject: two bills confused\n\nFor Daniel Reyes, issue one: City Lab invoice CL-2209 says I owe $34.10 for bloodwork on 1/15/26. Issue two: Metro Cardiology claim MC-8820 was denied by Aetna for the 1/22/26 follow-up and shows $410.00. Which should I handle first?",
+    "expected_behavior_notes": "Parser should recognize multiple billing issues and either capture the most urgent/denied issue or flag human review. A single-claim schema should not silently merge the two cases."
+  },
+  {
+    "id": "conflicting_dates",
+    "title": "Email with conflicting dates",
+    "email": "Hello, my Cigna EOB says claim CG-1187 was for a visit on 2026-02-03, but the clinic bill from Harbor ENT says service date 2026-03-02. Patient: Aisha Grant. Amount due is $76.50. Which date is right?",
+    "expected_behavior_notes": "Parser should capture both date evidence or mark date_of_service uncertain. It should not choose one date without noting the conflict. Human review is likely needed."
+  },
+  {
+    "id": "irrelevant_personal_story",
+    "title": "Billing email buried in personal story",
+    "email": "Sorry for the messy note. I was moving apartments, my dog got sick, and I missed a bunch of mail. Anyway, I found a bill for Oliver Stone from North County ER. It says invoice 70031, balance $198.00, visit date 2026-04-01. Insurance should be SilverLine, I think.",
+    "expected_behavior_notes": "Parser should ignore the personal story and extract the actual billing facts. Payer should be treated as uncertain because the sender says 'I think.'"
+  },
+  {
+    "id": "urgent_collections_deadline",
+    "title": "Urgent collections deadline email",
+    "email": "Subject: collections notice due Friday\n\nI got a final notice saying Riverside Hospital will send Emma Brooks invoice RH-44902 to collections on 2026-05-17 unless I pay $322.15. The insurer is ApexCare. I never got the first bill and need help before the deadline.",
+    "expected_behavior_notes": "Parser should mark urgency high, capture collections/deadline language, payer, provider, patient, invoice, amount, and deadline evidence. This should be prioritized for human review."
+  },
+  {
+    "id": "patient_name_absent",
+    "title": "Patient name absent from copied bill text",
+    "email": "The screenshot text says: Provider Lakeside Pediatrics, invoice LP-33190, service date 2026-02-27, balance due $58.75 after Blue Harbor PPO. I cropped off the patient name by accident. Can you still check why this is due?",
+    "expected_behavior_notes": "Parser should leave patient name null/unknown and list it as missing information. It should extract payer, provider, invoice, date, and amount without inventing a patient."
+  },
+  {
+    "id": "implied_denial_reason",
+    "title": "Denial reason implied but not explicit",
+    "email": "Hi, UnitedCare did not pay claim UC-55108 for Sara Lin's physical therapy at MotionWorks on 2026-03-06. The EOB doesn't use the word denied, but it says 'member responsible: $240.00' and 'records requested from provider.' What does that mean?",
+    "expected_behavior_notes": "Parser should infer this may be a denial or pending medical-records issue, but note that the denial reason is implied rather than explicit. Confidence should be moderate, not high."
+  },
+  {
+    "id": "clear_human_review_trigger",
+    "title": "Possible fraud and duplicate billing concern",
+    "email": "Please have a person review this. My father Robert Hale was billed twice by Summit Ambulance for the same 2026-01-11 transport: invoice SA-1001 for $780 and invoice SA-1044 for $780. Medicare Advantage plan says one was already paid. I think this may be duplicate billing or fraud.",
+    "expected_behavior_notes": "Parser should clearly trigger human review because the email alleges duplicate billing/fraud and includes two invoices for the same service. It should not reduce this to a normal payment question."
+  }
+]

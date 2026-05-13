@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-05-13T22:20:37+00:00",
+  "input": "data/test_cases.json",
+  "results": [
+    {
+      "id": "clean_denial_email",
+      "title": "Clean denial email with explicit claim details",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "typo_heavy_angry_email",
+      "title": "Typo-heavy angry billing email",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "vague_missing_payer",
+      "title": "Vague email missing payer",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "two_separate_billing_issues",
+      "title": "Two separate billing issues in one email",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "conflicting_dates",
+      "title": "Email with conflicting dates",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "irrelevant_personal_story",
+      "title": "Billing email buried in personal story",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "urgent_collections_deadline",
+      "title": "Urgent collections deadline email",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "patient_name_absent",
+      "title": "Patient name absent from copied bill text",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "implied_denial_reason",
+      "title": "Denial reason implied but not explicit",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    },
+    {
+      "id": "clear_human_review_trigger",
+      "title": "Possible fraud and duplicate billing concern",
+      "success": false,
+      "error": "BamlClientHttpError: BamlClientHttpError(client_name=openai-responses/gpt-5-mini, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"openai-responses/gpt-5-mini\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: $OPENAI_***_KEY. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "output": null
+    }
+  ]
+}

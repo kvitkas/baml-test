@@ -1,0 +1,178 @@
+[
+  {
+    "id": "forwarded_thread_conflicting_amounts",
+    "title": "Forwarded thread with two dollar amounts",
+    "messiness": "forwarded thread; billed amount vs patient balance",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "denial_with_eob_zero_balance",
+    "title": "Denial email where EOB says zero owed",
+    "messiness": "denial language; billed amount should not equal current responsibility",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "typo_heavy_prior_auth",
+    "title": "Typo-heavy prior authorization request",
+    "messiness": "typos; urgency; prior authorization",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "multiple_claims_one_email",
+    "title": "Two claims in one email",
+    "messiness": "multiple entities; schema only has one claim slot",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "insurer_provider_ambiguous",
+    "title": "Insurer/provider ambiguity",
+    "messiness": "payer and provider names easy to swap",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "missing_patient_identity",
+    "title": "Missing patient identity",
+    "messiness": "important fields absent; should not hallucinate",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "emotionally_urgent_incomplete",
+    "title": "Emotionally urgent but incomplete",
+    "messiness": "high emotion; low structured information",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  },
+  {
+    "id": "coverage_question_no_bill_yet",
+    "title": "Coverage question with no bill yet",
+    "messiness": "insurance coverage question rather than billing document",
+    "baml": {
+      "parser": "baml",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "raw": {
+      "parser": "raw",
+      "status": "not_run",
+      "output": null,
+      "error": null,
+      "anchor_score": "0/0",
+      "critical_fields_filled": 0
+    },
+    "notable_difference": "Dry run only; no model outputs compared."
+  }
+]

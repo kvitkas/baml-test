@@ -1,0 +1,4 @@
+baml-py==0.222.0
+openai==2.36.0
+pydantic==2.13.4
+python-dotenv==1.2.2
